@@ -187,7 +187,8 @@ module RebillySdk
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json', 'application/pdf'])
       header_params[:'Organization-Id'] = opts[:'organization_id'] if !opts[:'organization_id'].nil?
-      header_params[:'Accept'] = opts[:'accept'] if !opts[:'accept'].nil?
+      # Same key as the default above, so the caller's Accept replaces it instead of going out as a second line
+      header_params['Accept'] = opts[:'accept'] if !opts[:'accept'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
