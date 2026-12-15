@@ -147,15 +147,15 @@ describe 'OrdersApi' do
     end
   end
 
-  # unit tests for get_subscription_upcoming_invoice_collection
-  # Retrieve subscription order&#x27;s upcoming invoice
-  # Retrieve an upcoming invoice from the specified subscription order. The endpoint is temporary before upcoming invoices get a complete integration. 
+  # unit tests for get_subscription_upcoming_invoice
+  # Retrieve an upcoming subscription order invoice
+  # Retrieves an upcoming invoice for a specified subscription order. An upcoming invoice is an invoice that has not been issued. It functions as a preview of the next invoice for the order.
   # @param id The resource identifier string.
   # @param [Hash] opts the optional parameters
   # @option opts [ResourceId] :organization_id Organization identifier in scope of which need to perform request (if not specified, the default organization will be used).  It is deprecated. Use servers with &#x60;/organizations/{organizationId}&#x60; base path instead.
-  # @option opts [String] :expand Expand a response to get a full related object included inside of the &#x60;_embedded&#x60; path in the response. It accepts a comma-separated list of objects to expand. See the [expand guide](https://api-reference.rebilly.com/#section/Expand-to-include-embedded-objects) for more info. 
-  # @return [Array<Invoice>]
-  describe 'get_subscription_upcoming_invoice_collection test' do
+  # @option opts [String] :expand Expand a response to get a full related object included inside of the &#x60;_embedded&#x60; path in the response. It accepts a comma-separated list of objects to expand. See the [expand guide](https://api-reference.rebilly.com/#section/Expand-to-include-embedded-objects) for more info.
+  # @return [Invoice]
+  describe 'get_subscription_upcoming_invoice test' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
     end
@@ -255,16 +255,15 @@ describe 'OrdersApi' do
     end
   end
 
-  # unit tests for post_upcoming_invoice_issuance
+  # unit tests for post_subscription_upcoming_invoice_issuance
   # Issue an upcoming invoice for early pay
-  # Issue an upcoming invoice with specified identifier string for early pay. 
+  # Issues an upcoming invoice, for a subscription order with a specified ID, for early pay.
   # @param body InvoiceIssue resource.
   # @param id The resource identifier string.
-  # @param invoice_id The Upcoming Invoice ID.
   # @param [Hash] opts the optional parameters
   # @option opts [ResourceId] :organization_id Organization identifier in scope of which need to perform request (if not specified, the default organization will be used).  It is deprecated. Use servers with &#x60;/organizations/{organizationId}&#x60; base path instead.
   # @return [Invoice]
-  describe 'post_upcoming_invoice_issuance test' do
+  describe 'post_subscription_upcoming_invoice_issuance test' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
     end

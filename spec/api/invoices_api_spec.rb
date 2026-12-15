@@ -69,8 +69,24 @@ describe 'InvoicesApi' do
   # @option opts [String] :expand Expand a response to get a full related object included inside of the &#x60;_embedded&#x60; path in the response. It accepts a comma-separated list of objects to expand. See the [expand guide](https://api-reference.rebilly.com/#section/Expand-to-include-embedded-objects) for more info. 
   # @return [Invoice]
   describe 'get_invoice test' do
-    it 'should work' do
-      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    let(:sent_headers) { [] }
+
+    before do
+      allow(@instance.api_client).to receive(:call_api) do |_method, _path, opts|
+        sent_headers << opts[:header_params]
+        [nil, 200, {}]
+      end
+    end
+
+    it 'asks for JSON by default' do
+      @instance.get_invoice('in_1')
+      expect(sent_headers.last).to eq('Accept' => 'application/json')
+    end
+
+    # A second Accept key (e.g. :Accept) goes out as a second Accept line, and Rebilly only reads the first one.
+    it 'replaces the default Accept with the requested one' do
+      @instance.get_invoice('in_1', accept: 'application/pdf', return_type: 'String')
+      expect(sent_headers.last).to eq('Accept' => 'application/pdf')
     end
   end
 
